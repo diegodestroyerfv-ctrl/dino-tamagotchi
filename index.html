@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101a32"><meta name="description" content="Cuida, alimenta y entrena a tu dinosaurio virtual.">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="assets/sprites/mystery-egg.svg">
+<link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css"><title>Dino Tamagotchi</title>
 </head>
 <body>
@@ -19,6 +19,8 @@
     <div id="petMessage" class="speech">¡Un pequeño misterio está por nacer!</div>
     <div class="touch-hint" id="touchHint">Toca el huevo para darle cariño</div>
   </div>
+  <div class="level-strip"><div><span class="level-label">NIVEL</span><strong id="levelNumber">1</strong></div><div class="level-xp"><div class="level-xp-head"><b>Experiencia</b><small id="xpDetail">0 / 100 XP</small></div><div class="meter"><i id="xpMiniBar"></i></div></div></div>
+  <div class="evolution-card" id="evolutionCard" hidden><div class="evolution-head"><div><span class="eyebrow">CAMINO EVOLUTIVO</span><h3>Tu DinoCreek</h3></div><span id="rarityPill" class="rarity-pill normal">NORMAL</span></div><p id="evolutionText">Próxima evolución</p><div id="evolutionSteps" class="evolution-steps"></div></div>
   <div class="stats-grid">
     <div class="stat"><span>🍖 HAMBRE</span><div class="meter"><i id="hungerBar"></i></div><b id="hungerVal">80%</b></div>
     <div class="stat"><span>💚 FELICIDAD</span><div class="meter"><i id="happyBar"></i></div><b id="happyVal">80%</b></div>
