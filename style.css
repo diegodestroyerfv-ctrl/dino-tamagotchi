@@ -16,3 +16,10 @@
 .pet-scene.evolution-burst .pet-visual{animation:evolvePop .8s ease}@keyframes evolvePop{0%{transform:scale(.7);filter:brightness(1)}45%{transform:scale(1.16);filter:brightness(1.65) drop-shadow(0 0 18px #ffe18a)}100%{transform:scale(1);filter:brightness(1)}}
 [hidden]{display:none!important}
 @media(max-width:360px){.pet-visual{width:205px;height:165px}.evo-step b{font-size:8px}.evolution-card{padding:10px}}
+
+/* Pixel-art creature presentation upgrade */
+.pet-scene{background:radial-gradient(ellipse at 50% 78%,#4d9a62 0%,#245b66 34%,#142c55 75%,#0b1531 100%);border-color:#49b8e8;box-shadow:inset 0 0 34px #122b5c,0 0 0 2px #101d3b,0 12px 28px #0007}
+.pet-scene:before{background:radial-gradient(circle at 50% 22%,#b7d9ff22,transparent 24%),linear-gradient(180deg,#182f6a44,transparent 70%)}
+.pet-visual{width:min(78vw,285px);height:215px;filter:drop-shadow(0 8px 0 #07152c88) drop-shadow(0 0 12px #42baff55)}
+.pet-visual img,.feed-pet img,.petting-visual img{image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 3px 0 #07152c) drop-shadow(0 0 8px #70d9ff55)}
+.pet-name{text-shadow:2px 2px 0 #08142c,-2px -2px 0 #08142c,0 3px 8px #000}
