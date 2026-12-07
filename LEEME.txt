@@ -1,0 +1,7 @@
+DINO TAMAGOTCHI — CORRECCIÓN DE GRÁFICOS (v5)
+
+Esta actualización corrige la selección de sprites PNG detallados y fuerza la renovación de la caché del navegador. Conserva la partida guardada (misma clave localStorage).
+
+SUBIR A GITHUB: En el repositorio dino-tamagotchi, Add file > Upload files. Sube y reemplaza estos cinco archivos en la raíz: index.html, game.js, style.css, service-worker.js y manifest.json. Pulsa Commit changes.
+
+IMPORTANTE: No borres ni reinicies los datos del navegador. Después de subir, espera a que GitHub Pages termine el despliegue y abre la web con ?refresh=5 al final de la dirección.

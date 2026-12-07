@@ -21,7 +21,18 @@ function chirp(freq=520,duration=.09){if(!game.sound)return;try{const c=new (win
 function rarity(){return game.rarity|| (game.species?RARITY[game.species]:"normal")||"normal"}
 function evolutionLevels(){return EVOLUTION_LEVELS[rarity()]||EVOLUTION_LEVELS.normal}
 function stageForLevel(level){const [first,second]=evolutionLevels();return level>=second?"adulto":level>=first?"juvenil":"bebe"}
-function sprite(){if(!game.hatched)return EMBEDDED_SPRITES["mystery-egg.svg"];return ART_SPRITES[`${game.species}-${game.stage}.png`]||EMBEDDED_SPRITES[`${game.species}-${game.stage}.svg`]||EMBEDDED_SPRITES["mystery-egg.svg"]}
+function sprite(){
+  if(!game.hatched)return EMBEDDED_SPRITES["mystery-egg.svg"];
+  const saved=String(game.species||"").trim();
+  const match=SPECIES.find(([id,name])=>id===saved||name.toLowerCase()===saved.toLowerCase());
+  const speciesId=match?match[0]:saved.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const stageAliases={bebe:"bebe",bebé:"bebe",juvenil:"juvenil",joven:"juvenil",adulto:"adulto"};
+  const stage=stageAliases[String(game.stage||"bebe").toLowerCase()]||"bebe";
+  const key=`${speciesId}-${stage}.png`;
+  const art=ART_SPRITES[key];
+  if(art&&art.startsWith("data:image/png;base64,"))return art;
+  return EMBEDDED_SPRITES[`${speciesId}-${stage}.svg`]||EMBEDDED_SPRITES["mystery-egg.svg"];
+}
 function label(){return game.hatched?SPECIES.find(s=>s[0]===game.species)?.[1]:"Huevo misterioso"}
 function renderEvolution(){const card=$("#evolutionCard");if(!card)return;card.hidden=!game.hatched;if(!game.hatched)return;const [a,b]=evolutionLevels();const next=game.level<a?a:game.level<b?b:null;const stageNames=["Bebé","Joven","Adulto"];const stageIndex=game.stage==="adulto"?2:game.stage==="juvenil"?1:0;$("#rarityPill").textContent=rarity().toUpperCase();$("#rarityPill").className=`rarity-pill ${rarity()}`;$("#evolutionText").textContent=next?`Próxima evolución: nivel ${next}`:"¡Evolución final desbloqueada!";$("#evolutionSteps").innerHTML=stageNames.map((n,i)=>`<div class="evo-step ${i<=stageIndex?'done':''} ${i===stageIndex?'current':''}"><span>${i===0?'🥚':i===1?'🌱':'👑'}</span><b>${n}</b><small>${i===0?'Inicio':i===1?`Nv. ${a}`:`Nv. ${b}`}</small></div>`).join("");}
 function renderPet(){const src=sprite();["#petVisual","#feedPet","#pettingVisual"].forEach(s=>{const e=$(s);if(e)e.innerHTML=`<img src="${src}" alt="${label()}">`});$("#petName").textContent=game.hatched?label():"¿Quién estará dentro?";$("#stagePill").textContent=game.hatched?({bebe:"BEBÉ",juvenil:"JOVEN",adulto:"ADULTO"}[game.stage]):"HUEVO MISTERIOSO";$("#petMessage").textContent=game.hatched?"¡Estoy feliz de verte!":"¡Un pequeño misterio está por nacer!";$("#touchHint").textContent=game.hatched?"Tócame y descubre mis reacciones":"Toca el huevo para darle cariño";$("#profileAvatar").innerHTML=`<img src="${src}" style="width:100%;height:100%;object-fit:contain;image-rendering:pixelated">`;$("#profileName").textContent=label();$("#profileSpecies").textContent=game.hatched?`${rarity().toUpperCase()} · ${game.stage.toUpperCase()} · Nivel ${game.level}`:"Aún no ha nacido";$("#ageLabel").textContent=`DÍA ${game.bornAt?Math.max(1,Math.floor((Date.now()-game.bornAt)/86400000)+1):1}`;renderEvolution();}
