@@ -5,13 +5,5 @@
   "display": "standalone",
   "background_color": "#101a32",
   "theme_color": "#101a32",
-  "orientation": "portrait",
-  "icons": [
-    {
-      "src": "assets/sprites/mystery-egg.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+  "orientation": "portrait"
 }
