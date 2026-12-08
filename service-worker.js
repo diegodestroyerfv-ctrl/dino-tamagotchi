@@ -1,5 +1,5 @@
-const CACHE = "dino-tamagotchi-v5";
-const FILES = ["./", "./index.html", "./style.css?v=5", "./game.js?v=5", "./manifest.json", "./service-worker.js?v=5"];
+const CACHE = "dino-tamagotchi-v6";
+const FILES = ["./", "./index.html", "./style.css", "./game.js?v=6", "./arcade.js?v=6", "./manifest.json", "./service-worker.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
 });

@@ -72,6 +72,55 @@
   <div class="training-tip">Consejo: espera a que aparezca la estrella y tócala sin salirte del objetivo.</div>
 </section>
 
+<section id="arcadeScreen" class="screen">
+  <div class="arcade-header"><div><div class="eyebrow">RETOS, PREMIOS Y DIVERSIÓN</div><h2 id="arcadeTitle">DINO ARCADE</h2></div><div class="arcade-wallet" id="arcadeWallet">0 ✦</div></div>
+  <section class="arcade-panel" data-arcade-panel="menu">
+    <div class="arcade-hero"><div class="arcade-hero-copy"><span class="arcade-kicker">¡ENTRA A JUGAR!</span><h3>La diversión<br><em>prehistórica</em></h3><p>Juega, gana experiencia y consigue meteoritos para tu DinoCreek.</p></div><div class="arcade-hero-pet">🦖<span>✦</span></div></div>
+    <div class="arcade-game-grid">
+      <button class="arcade-game-card cards-game arcade-open" data-open-arcade="cards"><span class="arcade-game-icon">🂡</span><span class="arcade-game-tag">DUELO DE CARTAS</span><b>DINO 21</b><small>Vence al rival IA sin pasarte de 21.</small><span class="arcade-play">JUGAR　➜</span></button>
+      <button class="arcade-game-card meteor-game arcade-open" data-open-arcade="runner"><span class="arcade-game-icon">☄️</span><span class="arcade-game-tag">REFLEJOS</span><b>CAZA DEL METEORITO</b><small>Esquiva rocas y recoge meteoritos.</small><span class="arcade-play">JUGAR　➜</span></button>
+      <button class="arcade-game-card memory-game arcade-open" data-open-arcade="memory"><span class="arcade-game-icon">🎯</span><span class="arcade-game-tag">PRECISIÓN Y MEMORIA</span><b>ENTRENAMIENTO RELÁMPAGO</b><small>Memoriza y toca las zonas exactas.</small><span class="arcade-play">JUGAR　➜</span></button>
+    </div>
+    <div class="arcade-records"><div><span>🏆</span><b>RETOS DE HOY</b><small>Completa partidas para ganar premios.</small></div><div><strong id="arcadeRecordWins">0</strong><small>victorias en DINO 21</small></div></div>
+  </section>
+
+  <section class="arcade-panel" data-arcade-panel="cards" hidden>
+    <button class="arcade-back">← VOLVER A DINO ARCADE</button>
+    <div class="mini-game-banner cards-banner"><div><span class="arcade-kicker">DUELO CONTRA LA IA</span><h3>DINO <em>21</em></h3><p>Acércate a 21 sin pasarte. El rival se planta en 17.</p></div><div class="banner-stamp">21</div></div>
+    <div class="blackjack-table">
+      <div class="card-player-label"><span>🦖 RIVAL DINO</span><b id="dealerPoints">¿?</b></div>
+      <div class="playing-hand" id="dealerCards"></div>
+      <div class="table-divider"><span>✦</span> TU TURNO <span>✦</span></div>
+      <div class="playing-hand" id="playerCards"></div>
+      <div class="card-player-label"><span>⭐ TÚ Y TU DINOCREEK</span><b id="playerPoints">0</b></div>
+    </div>
+    <div class="arcade-status" id="blackjackStatus">Pulsa «Nueva ronda» para repartir las cartas.</div>
+    <div class="arcade-action-row"><button class="arcade-button secondary" id="hitCard" disabled>➕ PEDIR CARTA</button><button class="arcade-button gold" id="standCards" disabled>✋ PLANTARME</button></div>
+    <button class="arcade-button full" id="newBlackjack">🃏 NUEVA RONDA</button>
+    <p class="arcade-reward" id="blackjackReward">Victoria: +16 XP y +6 meteoritos · Empate: +7 XP y +2 meteoritos.</p>
+  </section>
+
+  <section class="arcade-panel" data-arcade-panel="runner" hidden>
+    <button class="arcade-back">← VOLVER A DINO ARCADE</button>
+    <div class="mini-game-banner meteor-banner"><div><span class="arcade-kicker">CARRERA PREHISTÓRICA</span><h3>CAZA DEL<br><em>METEORITO</em></h3><p>¡Muévete entre tres carriles y evita los obstáculos!</p></div><div class="banner-stamp">☄</div></div>
+    <div class="runner-hud"><span>TRAMO <b id="runnerStep">0 / 12</b></span><span>VIDAS <b id="runnerLives">❤️❤️❤️</b></span><span>BOTÍN <b id="runnerScore">0 ✦</b></span></div>
+    <div class="runner-track"><div class="runner-sky">✦　　☄　　　 ✧　　✦</div><div class="runner-lanes"><button class="runner-lane" aria-label="Carril izquierdo"><span class="lane-mark">·</span></button><button class="runner-lane chosen" aria-label="Carril central"><span class="lane-mark">·</span></button><button class="runner-lane" aria-label="Carril derecho"><span class="lane-mark">·</span></button></div><div class="runner-ground">▰ ▰ ▰ ▰ ▰ ▰ ▰ ▰</div></div>
+    <div class="arcade-status" id="runnerMessage">Pulsa empezar y toca el carril al que quieres moverte.</div>
+    <button class="arcade-button full" id="runnerStart">🏁 EMPEZAR CARRERA</button>
+    <p class="arcade-reward">Llega al tramo 12 para conseguir una bonificación de meteoritos. Tienes 3 vidas.</p>
+  </section>
+
+  <section class="arcade-panel" data-arcade-panel="memory" hidden>
+    <button class="arcade-back">← VOLVER A DINO ARCADE</button>
+    <div class="mini-game-banner memory-banner"><div><span class="arcade-kicker">PRUEBA DE REFLEJOS</span><h3>ENTRENAMIENTO<br><em>RELÁMPAGO</em></h3><p>Observa las luces y repite la secuencia en el mismo orden.</p></div><div class="banner-stamp">⚡</div></div>
+    <div class="memory-hud"><span id="memoryRound">RONDA 1 · 4 TOQUES</span><span>3 RONDAS</span></div>
+    <div class="memory-grid"><button class="memory-cell" aria-label="Objetivo 1" disabled></button><button class="memory-cell" aria-label="Objetivo 2" disabled></button><button class="memory-cell" aria-label="Objetivo 3" disabled></button><button class="memory-cell" aria-label="Objetivo 4" disabled></button><button class="memory-cell" aria-label="Objetivo 5" disabled></button><button class="memory-cell" aria-label="Objetivo 6" disabled></button><button class="memory-cell" aria-label="Objetivo 7" disabled></button><button class="memory-cell" aria-label="Objetivo 8" disabled></button><button class="memory-cell" aria-label="Objetivo 9" disabled></button></div>
+    <div class="arcade-status" id="memoryMessage">Pulsa comenzar y observa atentamente el patrón.</div>
+    <button class="arcade-button full" id="memoryStart">⚡ COMENZAR PRUEBA</button>
+    <p class="arcade-reward" id="memoryReward">Completa las 3 rondas para ganar +28 XP y +7 meteoritos.</p>
+  </section>
+</section>
+
 <section id="statsScreen" class="screen">
   <div class="section-head"><button class="back-btn" data-tab="home">←</button><div><div class="eyebrow">FICHA DE TU COMPAÑERO</div><h2>Mi dinosaurio</h2></div></div>
   <div class="profile-card"><div class="profile-avatar" id="profileAvatar">🥚</div><div><h3 id="profileName">Huevo misterioso</h3><p id="profileSpecies">Aún no ha nacido</p></div></div>
@@ -85,8 +134,10 @@
 <button class="nav-item" data-tab="pet"><span>♡</span>Cariño</button>
 <button class="nav-item" data-tab="train"><span>🎯</span>Entrenar</button>
 <button class="nav-item" data-tab="stats"><span>★</span>Ficha</button>
+<button class="nav-item arcade-nav" id="arcadeNav" data-tab="arcade"><span>🎮</span>Arcade</button>
 </nav>
 </div>
 <div id="toast" class="toast"></div>
-<script src="game.js?v=5"></script>
+<script src="game.js?v=6"></script>
+<script src="arcade.js?v=6"></script>
 </body></html>
