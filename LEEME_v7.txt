@@ -1,0 +1,22 @@
+DINO TAMAGOTCHI v7 — ACTUALIZACIÓN VISUAL
+==========================================
+
+Incluye:
+- Animación CSS de respiración y movimiento suave del DinoCreek.
+- Efectos de nacimiento/evolución al detectar cambios en la partida.
+- Ambientes prehistóricos con partículas y profundidad visual.
+- Reacciones táctiles, destellos pixel y pequeños efectos de sonido.
+- Mejoras visuales en alimentación, cariño, entrenamiento y DINO ARCADE.
+- Caché renovada para que Android cargue los archivos nuevos.
+
+INSTALACIÓN DESDE ANDROID / GITHUB
+1. Descomprime este ZIP.
+2. En tu repositorio, usa Add file > Upload files.
+3. Reemplaza index.html, style.css y service-worker.js.
+4. Sube enhancements.js como archivo nuevo.
+5. NO reemplaces game.js ni arcade.js.
+6. Pulsa Commit changes y espera a que GitHub Pages publique.
+7. Abre el juego con ?v=7 o cierra y vuelve a abrir la página.
+
+La actualización no cambia la clave localStorage de la partida.
+Los cambios visuales usan CSS y JavaScript adicional, sin dependencias externas.
