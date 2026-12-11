@@ -164,3 +164,21 @@ body { background:
   .pet-visual { height:225px; width:300px; }
 }
 
+
+/* DINO TRAINING 2.0 */
+.training-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.training-mode{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 6px;border-radius:15px;background:linear-gradient(160deg,#263e61,#142640);border:1px solid #49688d;box-shadow:0 4px 0 #0b192e;transition:transform .15s,border-color .15s,filter .15s}
+.training-mode>span{font-size:25px;line-height:1.2}.training-mode b{font-size:9px;letter-spacing:.7px}.training-mode small{font-size:8px;line-height:1.3;color:#bdcde0;text-align:center}.training-mode.chosen{border-color:#ffdb78;box-shadow:0 0 0 1px #ffdb7866,0 0 18px #ffcf5540,inset 0 0 18px #ffcf5512;transform:translateY(-2px)}
+.training-arena{height:320px;isolation:isolate;background:radial-gradient(ellipse at 50% 78%,#5a9a6b 0 8%,transparent 45%),linear-gradient(180deg,#254e72 0%,#1b3d5c 64%,#173849 100%)}
+.training-arena:before{content:"";position:absolute;inset:auto 0 0;height:28%;z-index:-1;background:linear-gradient(180deg,transparent,#153a3d),radial-gradient(ellipse at 10% 100%,#39794e 0 20%,transparent 21%),radial-gradient(ellipse at 90% 100%,#39794e 0 23%,transparent 24%)}
+.training-dino-wrap{position:absolute;z-index:1;bottom:28px;left:50%;transform:translateX(-50%);width:min(66%,245px);height:175px;display:grid;place-items:center;transition:transform .2s}
+.training-dino-sprite{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 7px 0 #07152b88) drop-shadow(0 0 15px #a8e6ff33);animation:training-breathe 2.4s ease-in-out infinite}
+.training-dino-shadow{position:absolute;bottom:0;width:65%;height:12px;border-radius:50%;background:#071b2b66;filter:blur(5px);z-index:-1}
+@keyframes training-breathe{50%{transform:translateY(-5px) scale(1.015)}}
+.dino-action{animation:dino-training-action .38s ease!important}@keyframes dino-training-action{0%{transform:translateX(-50%) scale(1)}35%{transform:translateX(-50%) translateY(-17px) rotate(-5deg) scale(1.08)}70%{transform:translateX(-50%) translateY(2px) rotate(3deg)}100%{transform:translateX(-50%) scale(1)}}
+.arena-instruction{z-index:2;top:15px;left:8%;width:84%;font-size:11px;text-shadow:0 2px 4px #10213b}.training-feedback{position:absolute;z-index:2;top:54px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:1000;letter-spacing:1px;color:#ffe18b;text-shadow:0 2px 5px #09182a;white-space:nowrap}
+#startTraining{z-index:4;bottom:15px;min-width:180px}.training-playing #startTraining{display:none}.training-target,.training-obstacle,.training-signal{position:absolute;z-index:3;width:54px;height:54px;border:3px solid #fff1a5;border-radius:17px;background:radial-gradient(circle,#fff9bb,#ffbd45 62%,#ed803a);box-shadow:0 0 0 5px #ffc85c33,0 0 25px #ffd15d;display:grid;place-items:center;font-size:25px;animation:training-pop .28s cubic-bezier(.2,1.5,.4,1);touch-action:manipulation}
+.training-obstacle{background:linear-gradient(145deg,#a9c1d1,#536d89);border-color:#d6e8f4;box-shadow:0 0 18px #b5ddff77}.training-signal{border-radius:50%;background:radial-gradient(circle,#fff,#65e9ff 45%,#287de5);border-color:#c8f8ff;box-shadow:0 0 25px #65e9ff}
+@keyframes training-pop{from{opacity:0;transform:scale(.35) rotate(-15deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.training-idle .training-dino-wrap{bottom:34px}.training-playing .training-dino-sprite{animation:training-breathe 1.2s ease-in-out infinite}
+@media(max-width:360px){.training-mode{padding:9px 3px}.training-mode small{font-size:7px}.training-arena{height:300px}}
